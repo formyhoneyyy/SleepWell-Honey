@@ -1,0 +1,243 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+      }
+      html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* MATIKAN SCROLL */
+}
+    body {
+  display: flex;
+  justify-content: center; /* tengah horizontal */
+  align-items: center;     /* tengah vertikal */
+  background: #fff;
+}
+
+
+      #effectArea {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* wajib ada */
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 0;
+}
+
+.photo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+;
+}
+
+.main-photo {
+  width: 500px;        /* atur ukuran foto */
+  max-width: 80%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.photo-text {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff; /* biru lembut */
+  text-align: center;
+}
+
+  .love {
+    position: absolute;
+    font-size: 24px;
+    animation: float 2.5s ease-out forwards;
+  }
+
+  @keyframes float {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-40px); }
+  }
+    </style>
+    
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- <link rel="stylesheet" href="style.css"> -->
+  </head>
+  <body style="
+    background-image: url('https://images.unsplash.com/photo-1488866022504-f2584929ca5f?q=80&w=1462&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+    background-size : cover;
+    background-repeat: no-repeat; 
+    " 
+    class="h-screen flex items-center justify-center">
+    <div id="kartu" class="bg-white border border-3 border-slate-200 shadow-blue-500 shadow-xl text-center px-10 py-8 m-8 w-80 rounded-lg animate__animated animate__zoomInDown animate__slow">
+        <h1 class="text-3xl">SLEEP WELL</h1>
+        <h1 class="font-bold text-blue-400 text-2xl animate__animated animate__infinite animate__pulse">PRINCESS!</h1>
+        <button type="button" onclick="ubahKartu()" class="py-2 px-4 mt-2 bg-blue-400 hover:bg-blue-500 text-white font-semibold rounded w-full transition transition-ease-in-out text-lg animate__animated animate__tada animate__infinite animate__delay-2s ">Klik Disini Honey</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+    <script>
+       
+const defaults = {
+  spread: 360,
+  ticks: 50,
+  gravity: 0,
+  decay: 0.94,
+  startVelocity: 30,
+  shapes: ["star"],
+  colors: ["FFE400", "FFBD00", "E89400", "FFCA6C", "FDFFB8"],
+};
+
+function shoot() {
+  confetti({
+    ...defaults,
+    particleCount: 40,
+    scalar: 1.2,
+    shapes: ["star"],
+  });
+
+  confetti({
+    ...defaults,
+    particleCount: 10,
+    scalar: 0.75,
+    shapes: ["circle"],
+  });
+}
+
+setTimeout(shoot, 0);
+setTimeout(shoot, 100);
+setTimeout(shoot, 200);
+    function ubahKartu() {
+        document.body.innerHTML = `
+        <div class="relative bg-white border border-3 border-slate-200 shadow-blue-500 shadow-xl text-center px-10 py-8 m-8 w-full rounded-lg animate__animated animate__flipInY animate__slow text-wrap text-justify">
+            <h1 class="text-3xl text-center">SLEEP WELL</h1>
+            <h1 class="text-8xl top-0 text-center absolute animate__animated animate__bounceIn animate__infinite animate__slow">🌙🌠</h1>
+            <h1 class="text-8xl top-0 text-center absolute right-10 animate__animated animate__bounceIn animate__infinite animate__slow">💖🌑</h1>
+            <h1 class="font-bold text-blue-400 text-2xl text-center animate__animated animate__infinite animate__pulse">PRINCESS CANTIK & TERSAYANG!</h1>
+            <p class="mt-4 text-gray-700">Hii Princess kesayangan pacarku, yang amat sangatt cantik jelita nan pulen se-Kabupaten, se-Indonesia, se-alam ini, se-bumi, sejagat raya dan seluruh semesta ini, yang bisa bikin aku kecintaan sampe segininya HAHA.Selamat bobo sayanggg, kesiann bangett niee kesayangan akuu ngantukk banget plss, mana capee bangett tadii kayaknyaa, cape mam sama ngerecokin doang padahal plss??! HAHAHA, sayangg jangan cape sama aku plss, aku sayang terus sama kamu, aku cinta banget sama kamu sayanggg, aku selalu ovt plss tiap kamu hilang gada kabarrr, aku takutt tiap kamu marah, aku takut tiap kamu cuekin aku, aku takut kalo kamu udah diem sayang, aku takutt pokoknya sama kamu, aku takut setakut takutnya honeyy sama kamuuu, aku pengen kita balik lagii honeyy hehe, nanti kalo kamu balik ke aku, aku janji nii bakalan pamerin kamu ke seluruh penjuru dunia sayang, biar orang orang tau kalo kamu tuh cuman punya aku yang lain gaboleh milikin kamu, makasih ya sayang udah jadi sumber kebahagiaan aku, aku mau kita bareng terus honeyy sampe ajal memisahkan ANJAY HAHAHA, sayangg terus ya sama aku, cinta terus sama aku, aku udah bener-bener maunya kamu doang plss, gamau yang lain, semoga kita cepet balik sayangg, biar kita gausah backstreet gini honeyy HAHAHA, pokoknya big thanks and love for u honey, i love u so much honeyy🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼</p>
+            <div class="flex justify-center">
+              <button type="button" onclick="sleepBtn()" class="py-2 px-4 mt-2 bg-blue-400 hover:bg-blue-500 text-white font-semibold rounded text-center items-center justify-center transition transition-ease-in-out text-lg #animate__animated animate__tada animate__infinite animate__delay-2s ">Coba klik luvv</button>
+            </div>
+        </div>
+        `
+        
+      }
+
+      function sleepBtn() {
+  document.body.innerHTML = `
+    <div class="relative bg-white-50 shadow-xl text-center p-4 m-0 w-full rounded-lg animate__animated animate__zoomInDown animate__slow ">
+      <div id="effectArea" class="flex items-center justify-center"></div>
+    </div>
+  `;
+
+    tampilkanLove();
+    setInterval(tampilkanLove, 3000);
+
+    // function tampilkanLove() {
+    // const area = document.getElementById("effectArea");
+
+    // const img = document.createElement("img");
+    // img.src = "img/princess.jpg";
+    // img.className = "main-photo";
+    // area.appendChild(img);
+
+    // const emojis = ["❤️","💖","💕","💗","💘"];
+
+    // for (let i = 0; i < 25; i++) {
+    //     const love = document.createElement("span");
+    //     love.className = "love";
+    //     love.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    //     love.style.left = Math.random() * area.clientWidth + "px";
+    //     love.style.top = Math.random() * area.clientHeight + "px";
+
+    //     area.appendChild(love);
+    //     setTimeout(() => love.remove(), 2500);
+    // }
+    // }
+    function tampilkanLove() {
+  const area = document.getElementById("effectArea");
+
+  // 🔴 PENTING: hapus isi lama (foto sebelumnya)
+  area.innerHTML = "";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "photo-wrapper";
+
+  const img = document.createElement("img");
+  img.src = "img/princess.jpg";
+  img.className = "main-photo";
+
+  const caption = document.createElement("p");
+  caption.className = "photo-text";
+  caption.innerText = "Good night, my baby honey sweetie, princess kesayangan aku pacarku my darling my mpink my world and the last my everything 💖";
+
+  wrapper.appendChild(img);
+  wrapper.appendChild(caption);
+  area.appendChild(wrapper);
+
+  const emojis = ["❤️","💖","💕","💗","💘"];
+
+  for (let i = 0; i < 25; i++) {
+    const love = document.createElement("span");
+    love.className = "love";
+    love.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    love.style.left = Math.random() * area.clientWidth + "px";
+    love.style.top = Math.random() * area.clientHeight + "px";
+
+    area.appendChild(love);
+    setTimeout(() => love.remove(), 2500);
+  }
+}
+
+
+  btn.addEventListener("click", () => {
+    area.innerHTML = "";
+
+    const wrapper = document.createElement("div");
+wrapper.className = "photo-wrapper";
+
+const img = document.createElement("img");
+img.src = "img/princess.jpg";
+img.className = "main-photo";
+
+const caption = document.createElement("p");
+caption.className = "photo-text";
+caption.innerText = "Good night, my Princess 💖";
+
+wrapper.appendChild(img);
+wrapper.appendChild(caption);
+area.appendChild(wrapper);
+
+    const emojis = ["❤️","💖","💕","💗","💘"];
+
+    for (let i = 0; i < 20; i++) {
+      const love = document.createElement("span");
+      love.className = "love";
+      love.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+      love.style.left = Math.random() * area.clientWidth + "px";
+      love.style.top = Math.random() * area.clientHeight + "px";
+
+      area.appendChild(love);
+      setTimeout(() => love.remove(), 2500);
+    }
+  });
+};
+
+    </script>
+  </body>
+</html>
